@@ -1,0 +1,39 @@
+{% extends "frontend/base.html" %}
+
+{% block title %}Pokémon Type Tutor — Master Type Effectiveness{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Master Pokémon Type Effectiveness</h1>
+    <p class="hero-subtitle">
+        18 types. 324 interactions. One adaptive tutor powered by AI.
+    </p>
+    {% if user.is_authenticated %}
+        <a href="{% url 'frontend:quiz' %}" class="btn btn-primary btn-lg" id="start-practice-btn">
+            Start Practice
+        </a>
+    {% else %}
+        <a href="{% url 'login' %}" class="btn btn-primary btn-lg" id="login-to-start-btn">
+            Login to Start
+        </a>
+    {% endif %}
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Adaptive Practice</h3>
+        <p>Questions adapt to your knowledge level using Bayesian Knowledge Tracing.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Explanations</h3>
+        <p>Get memorable mnemonics and analogies when you're stuck.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Track Mastery</h3>
+        <p>See your progress across all type relationships in real time.</p>
+    </div>
+</section>
+{% endblock %}

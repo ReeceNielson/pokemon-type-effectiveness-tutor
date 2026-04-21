@@ -1,0 +1,65 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+
+{% block title %}Practice — Pokémon Type Tutor{% endblock %}
+
+{% block content %}
+<section class="quiz-container" id="quiz-container">
+    <!-- Loading state -->
+    <div id="quiz-loading" class="quiz-state">
+        <div class="spinner"></div>
+        <p>Loading next question...</p>
+    </div>
+
+    <!-- Question state -->
+    <div id="quiz-question" class="quiz-state" style="display: none;">
+        <div class="quiz-header">
+            <span class="quiz-category" id="quiz-category"></span>
+            <span class="quiz-count" id="quiz-count"></span>
+        </div>
+        <h2 class="quiz-question-text" id="question-text"></h2>
+        <div class="quiz-choices" id="choices-container">
+            <!-- Choices injected by JS -->
+        </div>
+        <div class="quiz-actions">
+            <button id="hint-btn" class="btn btn-secondary" onclick="requestHint()">
+                💡 Hint
+            </button>
+        </div>
+        <div id="hint-area" class="hint-area" style="display: none;">
+            <p id="hint-text"></p>
+        </div>
+    </div>
+
+    <!-- Feedback state -->
+    <div id="quiz-feedback" class="quiz-state" style="display: none;">
+        <div id="feedback-icon" class="feedback-icon"></div>
+        <h2 id="feedback-title"></h2>
+        <p id="feedback-detail"></p>
+        <div class="mastery-indicator">
+            <label>Mastery</label>
+            <div class="mastery-bar">
+                <div class="mastery-fill" id="mastery-fill"></div>
+            </div>
+            <span id="mastery-value"></span>
+        </div>
+        <button class="btn btn-primary" onclick="loadNextItem()" id="next-btn">
+            Next Question →
+        </button>
+    </div>
+
+    <!-- Complete state -->
+    <div id="quiz-complete" class="quiz-state" style="display: none;">
+        <div class="complete-icon">🎉</div>
+        <h2>All Done!</h2>
+        <p id="complete-message"></p>
+        <a href="{% url 'frontend:progress' %}" class="btn btn-primary">
+            View Progress
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'frontend/js/quiz.js' %}"></script>
+{% endblock %}

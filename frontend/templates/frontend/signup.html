@@ -1,0 +1,49 @@
+{% extends "frontend/base.html" %}
+
+{% block title %}Sign Up — Pokémon Type Tutor{% endblock %}
+
+{% block content %}
+<section class="login-container">
+    <div class="login-card">
+        <h1>Create Account</h1>
+        <p class="login-subtitle">Start mastering Pokémon type effectiveness.</p>
+
+        {% if form.errors %}
+        <div class="login-error">
+            {% for field, errors in form.errors.items %}
+                {% for error in errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'signup' %}" id="signup-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_username">Username</label>
+                <input type="text" name="username" id="id_username" autofocus
+                       required class="form-input" placeholder="Choose a username"
+                       value="{{ form.username.value|default:'' }}">
+            </div>
+            <div class="form-group">
+                <label for="id_password1">Password</label>
+                <input type="password" name="password1" id="id_password1"
+                       required class="form-input" placeholder="Choose a password">
+            </div>
+            <div class="form-group">
+                <label for="id_password2">Confirm Password</label>
+                <input type="password" name="password2" id="id_password2"
+                       required class="form-input" placeholder="Confirm your password">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="signup-btn">
+                Create Account
+            </button>
+        </form>
+
+        <p class="login-footer">
+            Already have an account? <a href="{% url 'login' %}">Log in</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

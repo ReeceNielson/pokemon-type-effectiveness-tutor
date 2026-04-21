@@ -1,0 +1,70 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+
+{% block title %}Progress — Pokémon Type Tutor{% endblock %}
+
+{% block content %}
+<section class="progress-container">
+    <h1>Your Mastery Progress</h1>
+    <p class="progress-subtitle">Track how well you know Pokémon type effectiveness.</p>
+
+    <div class="progress-grid" id="progress-grid">
+        <!-- Populated by JS -->
+        <div class="progress-card" id="progress-super-effective">
+            <h3>⚔️ Super Effective</h3>
+            <div class="mastery-bar large">
+                <div class="mastery-fill" id="fill-super-effective"></div>
+            </div>
+            <p class="progress-stats" id="stats-super-effective">Loading...</p>
+        </div>
+
+        <div class="progress-card" id="progress-no-effect">
+            <h3>🛡️ No Effect (Immunity)</h3>
+            <div class="mastery-bar large">
+                <div class="mastery-fill" id="fill-no-effect"></div>
+            </div>
+            <p class="progress-stats" id="stats-no-effect">Loading...</p>
+        </div>
+
+        <div class="progress-card" id="progress-not-very-effective">
+            <h3>↓ Not Very Effective</h3>
+            <div class="mastery-bar large">
+                <div class="mastery-fill" id="fill-not-very-effective"></div>
+            </div>
+            <p class="progress-stats" id="stats-not-very-effective">Loading...</p>
+        </div>
+    </div>
+
+    <div class="progress-actions">
+        <a href="{% url 'frontend:quiz' %}" class="btn btn-primary" id="continue-practice-btn">
+            Continue Practice →
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const response = await fetch('/tutor/progress/');
+            const data = await response.json();
+
+            for (const [category, info] of Object.entries(data)) {
+                const cssCategory = category.replace(/_/g, '-');
+                const fill = document.getElementById(`fill-${cssCategory}`);
+                const stats = document.getElementById(`stats-${cssCategory}`);
+
+                if (fill) {
+                    fill.style.width = `${info.percentage}%`;
+                }
+                if (stats) {
+                    stats.textContent = `${info.mastered} / ${info.total} mastered (${Math.round(info.percentage)}%)`;
+                }
+            }
+        } catch (err) {
+            console.error('Failed to load progress:', err);
+        }
+    });
+</script>
+{% endblock %}
